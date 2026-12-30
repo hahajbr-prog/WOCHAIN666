@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沃链｜区块链技术演示网站</title>
+<style>
+:root{--bg:#f3f7f5;--ink:#10302a;--green:#0b6b53;--lime:#c9f26b;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.7 "PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+header,section,footer{padding:24px max(24px,calc((100% - 1080px)/2))}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header b{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:24px}
+.hero{background:var(--green);color:#fff;padding-top:80px;padding-bottom:80px}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.25;margin-bottom:16px}
+h2{margin-bottom:20px}
+.btn{display:inline-block;background:var(--lime);color:var(--ink);padding:10px 24px;border-radius:6px;margin-top:28px;font-weight:700}
+.chain{display:flex;margin-top:56px;align-items:center}
+.chain i{width:52px;height:52px;border:3px solid var(--lime);border-radius:10px;flex:none}
+.chain s{height:3px;background:var(--lime);flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.grid div{background:var(--card);padding:24px;border-top:4px solid var(--green)}
+footer{border-top:1px solid #cddbd5;font-size:14px}
+.layers p{background:var(--card);padding:16px 20px;margin-bottom:6px;border-left:6px solid var(--green)}
+.layers b{display:inline-block;width:80px}
+textarea{display:block;width:100%;height:90px;margin-top:16px;padding:12px;font:inherit}
+button{border:0;cursor:pointer;font:inherit}
+output{display:block;margin-top:16px;word-break:break-all}
+details{background:var(--card);padding:14px 20px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <b>沃链</b>
+  <nav><a href="#product">产品</a><a href="#case">应用场景</a><a href="#tech">技术</a><a href="#demo">在线体验</a><a href="#news">动态</a><a href="#about">关于</a><a href="#contact">联系我们</a></nav>
+</header>
+
+<section class="hero">
+  <h1>让每一笔数据<br>都有据可查</h1>
+  <p>沃链是一个区块链概念项目，探索可信数据的记录与协作。</p>
+  <a class="btn" href="#product">查看产品</a>
+  <div class="chain" aria-hidden="true"><i></i><s></s><i></i><s></s><i></i><s></s><i></i></div>
+</section>
+
+<section id="product">
+  <h2>产品（规划中）</h2>
+  <div class="grid">
+    <div><h3>联盟链平台</h3><p>多家机构共同维护账本，按权限读写数据。</p></div>
+    <div><h3>数据存证</h3><p>保存文件指纹与时间记录，便于事后核验。</p></div>
+    <div><h3>智能合约工具</h3><p>编写、测试并部署自动执行的业务规则。</p></div>
+  </div>
+</section>
+
+<section id="case">
+  <h2>应用场景</h2>
+  <div class="grid">
+    <div><h3>供应链</h3><p>记录货物从生产到签收的流转过程。</p></div>
+    <div><h3>电子证书</h3><p>让证书的签发与真伪查询更方便。</p></div>
+    <div><h3>公益捐赠</h3><p>公开款项去向，方便捐赠人查询。</p></div>
+  </div>
+</section>
+
+<section id="tech">
+<h2>技术架构（设计示意）</h2>
+<div class="layers"><p><b>应用层</b>存证、溯源、证书查询</p><p><b>接口层</b>SDK 与开放接口</p><p><b>合约层</b>业务规则自动执行</p><p><b>账本层</b>共识、加密与分布式存储</p></div>
+</section>
+
+<section id="demo">
+<h2>在线体验：数据指纹</h2>
+<p>输入内容生成 SHA-256 指纹，改动一个字，结果就会不同。内容只在你的浏览器中计算。</p><textarea id="txt" aria-label="要计算的内容">沃链测试数据</textarea><button class="btn" id="go">生成指纹</button><output id="out"></output>
+</section>
+
+<section id="news">
+<h2>项目动态（示例）</h2>
+<div class="grid"><div><h3>官网原型上线</h3><p>完成首页与栏目结构设计。</p></div><div><h3>存证功能规划</h3><p>梳理文件指纹记录与核验流程。</p></div><div><h3>开发者文档筹备</h3><p>整理接口说明和入门示例。</p></div></div>
+</section>
+
+<section id="faq">
+<h2>常见问题</h2>
+<details><summary>沃链现在可以商用吗？</summary><p>不可以，目前是学习演示项目。</p></details><details><summary>数据指纹等于上链存证吗？</summary><p>不等于。本页只做计算，没有写入任何区块链。</p></details>
+</section>
+
+<section id="about">
+<h2>关于沃链</h2>
+<p>沃链是一个用于学习区块链与网页开发的概念项目。</p>
+</section>
+
+<section id="contact">
+  <h2>联系我们</h2>
+  <p>邮箱：hello@example.com（请换成你的邮箱）</p>
+</section>
+
+<footer>本页面为学习演示，内容为虚构示例。</footer>
+<script>
+document.getElementById('go').onclick=async()=>{
+const out=document.getElementById('out');
+if(!window.crypto||!crypto.subtle){out.textContent='请通过 https 网址打开后再试。';return}
+const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('txt').value));
+out.textContent=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');
+};
+</script>
+</body>
+</html>
