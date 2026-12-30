@@ -3,23 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>沃链｜全球顶级区块链数字科技公司</title>body{color:#fff;background:#06183a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'%3E%3Cg fill='%231557a8' opacity='.7'%3E%3Cpath d='M40 400V220l35-60 35 60v180zM160 400V150q45-50 90 0v250zM880 400L940 40l20 0 40 360zM1040 400V180l90-50v270z'/%3E%3C/g%3E%3Cg fill='none' stroke='%2346c8ff' stroke-width='3'%3E%3Cellipse cx='580' cy='230' rx='210' ry='120'/%3E%3Cellipse cx='600' cy='220' rx='100' ry='55'/%3E%3Cpath d='M300 400Q580 290 860 400M950 40V0'/%3E%3C/g%3E%3C/svg%3E") bottom center/100% auto no-repeat fixed}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#06183a,#0d4f91)}
-body{background-color:transparent}
-.hero{background:rgba(8,45,100,.55)}
-.grid div,.layers p,details{color:var(--ink)}
-footer{border-color:#3a6ea8}
+<title>沃链｜全球顶级区块链数字科技公司</title>
 <style>
-:root{--bg:#f3f7f5;--ink:#10302a;--green:#0b6b53;--lime:#c9f26b;--card:#fff}
+:root{--ink:#10302a;--green:#0b6b53;--lime:#c9f26b;--card:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font:16px/1.7 "PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+html{scroll-behavior:smooth;background:#06183a}
+body{font:16px/1.7 "PingFang SC","Microsoft YaHei",sans-serif;color:#fff}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'%3E%3Cg fill='%231557a8' opacity='.7'%3E%3Cpath d='M40 400V220l35-60 35 60v180zM160 400V150q45-50 90 0v250zM880 400L940 40h20l40 360zM1040 400V180l90-50v270z'/%3E%3C/g%3E%3Cg fill='none' stroke='%2346c8ff' stroke-width='3'%3E%3Cellipse cx='580' cy='230' rx='210' ry='120'/%3E%3Cellipse cx='600' cy='220' rx='100' ry='55'/%3E%3Cpath d='M300 400Q580 290 860 400M950 40V0'/%3E%3C/g%3E%3C/svg%3E") bottom center/100% auto no-repeat,linear-gradient(#06183a,#0d4f91)}
 a{color:inherit;text-decoration:none}
 header,section,footer{padding:24px max(24px,calc((100% - 1080px)/2))}
 header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 header b{font-size:22px}
 nav{display:flex;flex-wrap:wrap;gap:24px}
-.hero{background:var(--green);color:#fff;padding-top:80px;padding-bottom:80px}
+.hero{background:rgba(8,45,100,.55);padding-top:80px;padding-bottom:80px}
 h1{font-size:clamp(34px,6vw,60px);line-height:1.25;margin-bottom:16px}
 h2{margin-bottom:20px}
 .btn{display:inline-block;background:var(--lime);color:var(--ink);padding:10px 24px;border-radius:6px;margin-top:28px;font-weight:700}
@@ -27,14 +23,14 @@ h2{margin-bottom:20px}
 .chain i{width:52px;height:52px;border:3px solid var(--lime);border-radius:10px;flex:none}
 .chain s{height:3px;background:var(--lime);flex:1}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.grid div{background:var(--card);padding:24px;border-top:4px solid var(--green)}
-footer{border-top:1px solid #cddbd5;font-size:14px}
-.layers p{background:var(--card);padding:16px 20px;margin-bottom:6px;border-left:6px solid var(--green)}
+.grid div{background:var(--card);color:var(--ink);padding:24px;border-top:4px solid var(--green)}
+footer{border-top:1px solid #3a6ea8;font-size:14px}
+.layers p{background:var(--card);color:var(--ink);padding:16px 20px;margin-bottom:6px;border-left:6px solid var(--green)}
 .layers b{display:inline-block;width:80px}
 textarea{display:block;width:100%;height:90px;margin-top:16px;padding:12px;font:inherit}
 button{border:0;cursor:pointer;font:inherit}
 output{display:block;margin-top:16px;word-break:break-all}
-details{background:var(--card);padding:14px 20px;margin-bottom:8px}
+details{background:var(--card);color:var(--ink);padding:14px 20px;margin-bottom:8px}
 summary{cursor:pointer;font-weight:700}
 </style>
 </head>
@@ -70,28 +66,41 @@ summary{cursor:pointer;font-weight:700}
 </section>
 
 <section id="tech">
-<h2>技术架构（设计示意）</h2>
-<div class="layers"><p><b>应用层</b>存证、溯源、证书查询</p><p><b>接口层</b>SDK 与开放接口</p><p><b>合约层</b>业务规则自动执行</p><p><b>账本层</b>共识、加密与分布式存储</p></div>
+  <h2>技术架构（设计示意）</h2>
+  <div class="layers">
+    <p><b>应用层</b>存证、溯源、证书查询</p>
+    <p><b>接口层</b>SDK 与开放接口</p>
+    <p><b>合约层</b>业务规则自动执行</p>
+    <p><b>账本层</b>共识、加密与分布式存储</p>
+  </div>
 </section>
 
 <section id="demo">
-<h2>在线体验：数据指纹</h2>
-<p>输入内容生成 SHA-256 指纹，改动一个字，结果就会不同。内容只在你的浏览器中计算。</p><textarea id="txt" aria-label="要计算的内容">沃链测试数据</textarea><button class="btn" id="go">生成指纹</button><output id="out"></output>
+  <h2>在线体验：数据指纹</h2>
+  <p>输入内容生成 SHA-256 指纹，改动一个字，结果就会不同。内容只在你的浏览器中计算。</p>
+  <textarea id="txt" aria-label="要计算的内容">沃链测试数据</textarea>
+  <button class="btn" id="go">生成指纹</button>
+  <output id="out"></output>
 </section>
 
 <section id="news">
-<h2>项目动态（示例）</h2>
-<div class="grid"><div><h3>官网原型上线</h3><p>完成首页与栏目结构设计。</p></div><div><h3>存证功能规划</h3><p>梳理文件指纹记录与核验流程。</p></div><div><h3>开发者文档筹备</h3><p>整理接口说明和入门示例。</p></div></div>
+  <h2>项目动态（示例）</h2>
+  <div class="grid">
+    <div><h3>官网原型上线</h3><p>完成首页与栏目结构设计。</p></div>
+    <div><h3>存证功能规划</h3><p>梳理文件指纹记录与核验流程。</p></div>
+    <div><h3>开发者文档筹备</h3><p>整理接口说明和入门示例。</p></div>
+  </div>
 </section>
 
 <section id="faq">
-<h2>常见问题</h2>
-<details><summary>沃链是全球顶级区块链数字科技公司吗？</summary><p>Yes</p></details><details><summary>数据指纹等于上链存证吗？</summary><p>不等于。本页只做计算，没有写入任何区块链。</p></details>
+  <h2>常见问题</h2>
+  <details><summary>沃链是全球顶级区块链数字科技公司吗？</summary><p>Yes</p></details>
+  <details><summary>数据指纹等于上链存证吗？</summary><p>不等于。本页只做计算，没有写入任何区块链。</p></details>
 </section>
 
 <section id="about">
-<h2>关于沃链</h2>
-<p>沃链是全球顶级区块链数字科技公司。</p>
+  <h2>关于沃链</h2>
+  <p>沃链是全球顶级区块链数字科技公司。</p>
 </section>
 
 <section id="contact">
@@ -100,12 +109,13 @@ summary{cursor:pointer;font-weight:700}
 </section>
 
 <footer>未来科技由我们领衔。</footer>
+
 <script>
 document.getElementById('go').onclick=async()=>{
-const out=document.getElementById('out');
-if(!window.crypto||!crypto.subtle){out.textContent='请通过 https 网址打开后再试。';return}
-const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('txt').value));
-out.textContent=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const out=document.getElementById('out');
+  if(!window.crypto||!crypto.subtle){out.textContent='请通过 https 网址打开后再试。';return}
+  const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('txt').value));
+  out.textContent=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');
 };
 </script>
 </body>
