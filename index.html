@@ -10,6 +10,7 @@
 html{scroll-behavior:smooth;background:#06183a}
 body{font:16px/1.7 "PingFang SC","Microsoft YaHei",sans-serif;color:#fff}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'%3E%3Cg fill='%231557a8' opacity='.7'%3E%3Cpath d='M40 400V220l35-60 35 60v180zM160 400V150q45-50 90 0v250zM880 400L940 40h20l40 360zM1040 400V180l90-50v270z'/%3E%3C/g%3E%3Cg fill='none' stroke='%2346c8ff' stroke-width='3'%3E%3Cellipse cx='580' cy='230' rx='210' ry='120'/%3E%3Cellipse cx='600' cy='220' rx='100' ry='55'/%3E%3Cpath d='M300 400Q580 290 860 400M950 40V0'/%3E%3C/g%3E%3C/svg%3E") bottom center/100% auto no-repeat,linear-gradient(#06183a,#0d4f91)}
+#snow{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999}
 a{color:inherit;text-decoration:none}
 header,section,footer{padding:24px max(24px,calc((100% - 1080px)/2))}
 header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:rgba(6,24,58,.9);border-bottom:2px solid #46c8ff}
@@ -45,6 +46,8 @@ summary{cursor:pointer;font-weight:700}
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
 <header>
   <b>沃链</b>
   <nav><a href="#product">产品</a><a href="#case">应用场景</a><a href="#tech">技术</a><a href="#demo">在线体验</a><a href="#news">动态</a><a href="#about">关于</a><a href="#contact">联系我们</a></nav>
@@ -127,6 +130,33 @@ document.getElementById('go').onclick=async()=>{
   const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('txt').value));
   out.textContent=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');
 };
+
+// 全屏雪花
+const c=document.getElementById('snow'),x=c.getContext('2d');
+function resize(){c.width=innerWidth;c.height=innerHeight}
+resize();
+addEventListener('resize',resize);
+const flakes=Array.from({length:180},()=>({
+  x:Math.random(),
+  y:Math.random(),
+  r:Math.random()*1.6+0.6,
+  v:Math.random()*0.0012+0.0005,
+  p:Math.random()*6.28
+}));
+function draw(){
+  x.clearRect(0,0,c.width,c.height);
+  x.fillStyle='rgba(255,255,255,.85)';
+  for(const f of flakes){
+    f.y+=f.v;
+    f.p+=0.01;
+    if(f.y>1){f.y=0;f.x=Math.random()}
+    x.beginPath();
+    x.arc(f.x*c.width+Math.sin(f.p)*15,f.y*c.height,f.r,0,6.28);
+    x.fill();
+  }
+  requestAnimationFrame(draw);
+}
+draw();
 </script>
 </body>
 </html>
