@@ -7,19 +7,21 @@
 <style>
 :root{--ink:#10302a;--green:#0b6b53;--lime:#c9f26b;--card:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:#06183a}
+html{scroll-behavior:smooth;background:#01040f}
 body{font:16px/1.7 "PingFang SC","Microsoft YaHei",sans-serif;color:#fff}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'%3E%3Cg fill='%231557a8' opacity='.7'%3E%3Cpath d='M40 400V220l35-60 35 60v180zM160 400V150q45-50 90 0v250zM880 400L940 40h20l40 360zM1040 400V180l90-50v270z'/%3E%3C/g%3E%3Cg fill='none' stroke='%2346c8ff' stroke-width='3'%3E%3Cellipse cx='580' cy='230' rx='210' ry='120'/%3E%3Cellipse cx='600' cy='220' rx='100' ry='55'/%3E%3Cpath d='M300 400Q580 290 860 400M950 40V0'/%3E%3C/g%3E%3C/svg%3E") bottom center/100% auto no-repeat,linear-gradient(#06183a,#0d4f91)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'%3E%3Cg fill='%230a2a66' stroke='%2300d9ff' stroke-width='1.5'%3E%3Cpath d='M40 400V220l35-60 35 60v180zM160 400V150q45-50 90 0v250zM880 400L940 40h20l40 360zM1040 400V180l90-50v270z'/%3E%3C/g%3E%3Cg fill='none' stroke='%2300d9ff' stroke-width='3'%3E%3Cellipse cx='580' cy='230' rx='210' ry='120'/%3E%3Cellipse cx='600' cy='220' rx='100' ry='55'/%3E%3Cpath d='M300 400Q580 290 860 400M950 40V0'/%3E%3C/g%3E%3C/svg%3E") bottom center/100% auto no-repeat,radial-gradient(ellipse at 50% 100%,rgba(0,140,255,.4),transparent 60%),radial-gradient(circle at 85% 10%,rgba(80,60,255,.25),transparent 40%),linear-gradient(#01040f,#03103a)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(0,217,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(0,217,255,.09) 1px,transparent 1px);background-size:48px 48px;animation:grid 6s linear infinite}
+@keyframes grid{to{background-position:0 48px,48px 0}}
 #snow{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999}
 a{color:inherit;text-decoration:none}
 header,section,footer{padding:24px max(24px,calc((100% - 1080px)/2))}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:rgba(6,24,58,.9);border-bottom:2px solid #46c8ff}
-header b{font-size:32px;letter-spacing:2px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:rgba(1,4,15,.9);border-bottom:2px solid #00d9ff;box-shadow:0 0 18px rgba(0,217,255,.5)}
+header b{font-size:32px;letter-spacing:2px;text-shadow:0 0 12px #00d9ff}
 nav{display:flex;flex-wrap:wrap;gap:8px}
 nav a{font-size:20px;font-weight:700;padding:8px 14px;border-radius:6px}
-nav a:hover,nav a:focus-visible{background:#46c8ff;color:#06183a}
-.hero{background:rgba(8,45,100,.55);padding-top:80px;padding-bottom:80px}
-h1{font-size:clamp(34px,6vw,60px);line-height:1.25;margin-bottom:16px}
+nav a:hover,nav a:focus-visible{background:#00d9ff;color:#01040f}
+.hero{background:rgba(3,20,60,.5);padding-top:80px;padding-bottom:80px}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.25;margin-bottom:16px;text-shadow:0 0 20px rgba(0,217,255,.7)}
 h2{margin-bottom:20px}
 .btn{display:inline-block;background:var(--lime);color:var(--ink);padding:10px 24px;border-radius:6px;margin-top:28px;font-weight:700}
 .chain{display:flex;margin-top:56px;align-items:center}
@@ -27,7 +29,7 @@ h2{margin-bottom:20px}
 .chain s{height:3px;background:var(--lime);flex:1}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .grid div{background:var(--card);color:var(--ink);padding:24px;border-top:4px solid var(--green)}
-footer{border-top:1px solid #3a6ea8;font-size:14px}
+footer{border-top:1px solid #0d3b7a;font-size:14px}
 .layers p{background:var(--card);color:var(--ink);padding:16px 20px;margin-bottom:6px;border-left:6px solid var(--green)}
 .layers b{display:inline-block;width:80px}
 textarea{display:block;width:100%;height:90px;margin-top:16px;padding:12px;font:inherit}
@@ -35,14 +37,17 @@ button{border:0;cursor:pointer;font:inherit}
 output{display:block;margin-top:16px;word-break:break-all}
 details{background:var(--card);color:var(--ink);padding:14px 20px;margin-bottom:8px}
 summary{cursor:pointer;font-weight:700}
-#news{perspective:1000px;overflow:hidden}
-.ring{position:relative;width:240px;height:180px;margin:50px auto;transform-style:preserve-3d;animation:spin 12s linear infinite}
+#news{perspective:1200px;overflow:hidden}
+.ring{position:relative;width:230px;height:180px;margin:70px auto;transform-style:preserve-3d;animation:spin 20s linear infinite}
 .ring:hover{animation-play-state:paused}
-.ring div{position:absolute;inset:0;padding:24px;background:var(--card);color:var(--ink);border-top:4px solid #46c8ff;box-shadow:0 0 24px #46c8ff;backface-visibility:hidden}
-.ring div:nth-child(1){transform:translateZ(170px)}
-.ring div:nth-child(2){transform:rotateY(120deg) translateZ(170px)}
-.ring div:nth-child(3){transform:rotateY(240deg) translateZ(170px)}
-@keyframes spin{to{transform:rotateY(-360deg)}}
+.ring div{position:absolute;inset:0;padding:22px;background:linear-gradient(160deg,#0b2a6b,#041238);border:1px solid #00d9ff;box-shadow:0 0 22px rgba(0,217,255,.7);backface-visibility:hidden}
+.ring div:nth-child(1){transform:rotateY(0deg) translateZ(270px)}
+.ring div:nth-child(2){transform:rotateY(60deg) translateZ(270px)}
+.ring div:nth-child(3){transform:rotateY(120deg) translateZ(270px)}
+.ring div:nth-child(4){transform:rotateY(180deg) translateZ(270px)}
+.ring div:nth-child(5){transform:rotateY(240deg) translateZ(270px)}
+.ring div:nth-child(6){transform:rotateY(300deg) translateZ(270px)}
+@keyframes spin{from{transform:translateZ(-270px) rotateY(0deg)}to{transform:translateZ(-270px) rotateY(-360deg)}}
 </style>
 </head>
 <body>
@@ -102,6 +107,9 @@ summary{cursor:pointer;font-weight:700}
     <div><h3>官网原型上线</h3><p>完成首页与栏目结构设计。</p></div>
     <div><h3>存证功能规划</h3><p>梳理文件指纹记录与核验流程。</p></div>
     <div><h3>开发者文档筹备</h3><p>整理接口说明和入门示例。</p></div>
+    <div><h3>智能合约研究</h3><p>规划合约模板与测试流程。</p></div>
+    <div><h3>溯源场景设计</h3><p>梳理货物流转的记录节点。</p></div>
+    <div><h3>安全方案筹划</h3><p>整理密钥管理与权限控制思路。</p></div>
   </div>
 </section>
 
